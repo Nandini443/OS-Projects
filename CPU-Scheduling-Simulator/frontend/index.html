@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CPU Scheduling Simulator</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>CPU Scheduling Simulator</h1>
+      <p>FCFS • SJF • Priority • Round Robin + Comparison + CPU Utilization</p>
+    </header>
+
+    <section class="card">
+      <div class="row">
+        <div class="field">
+          <label>Algorithm</label>
+          <select id="algo">
+            <option value="FCFS">FCFS</option>
+            <option value="SJF">SJF (Non-preemptive)</option>
+            <option value="PRIORITY">Priority (Non-preemptive)</option>
+            <option value="RR">Round Robin</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Quantum (RR only)</label>
+          <input id="quantum" type="number" min="1" value="2" />
+        </div>
+
+        <div class="field">
+          <label>Backend Status</label>
+          <div id="status" class="status">Not checked</div>
+        </div>
+
+        <button id="checkBtn" class="btn">Check</button>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label>Process ID</label>
+          <input id="pid" placeholder="P1" />
+        </div>
+
+        <div class="field">
+          <label>Arrival Time</label>
+          <input id="at" type="number" min="0" placeholder="0" />
+        </div>
+
+        <div class="field">
+          <label>Burst Time</label>
+          <input id="bt" type="number" min="1" placeholder="5" />
+        </div>
+
+        <div class="field">
+          <label>Priority (1 = highest)</label>
+          <input id="priority" type="number" min="1" value="1" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="addBtn" class="btn">Add Process</button>
+        <button id="runBtn" class="btn primary">Run</button>
+        <button id="compareBtn" class="btn">Compare All</button>
+        <button id="clearBtn" class="btn danger">Clear</button>
+      </div>
+
+      <div class="mini">
+        <h3>Added Processes</h3>
+        <div id="processList" class="chips"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Output</h2>
+      <div id="stats" class="stats"></div>
+
+      <h3>Gantt Chart</h3>
+      <div id="gantt" class="gantt"></div>
+
+      <h3>Results Table</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>PID</th><th>AT</th><th>BT</th><th>PR</th><th>CT</th><th>TAT</th><th>WT</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="split">
+        <div>
+          <h3>Comparison Chart</h3>
+          <canvas id="cmpChart"></canvas>
+        </div>
+        <div>
+          <h3>History (saved runs)</h3>
+          <button id="loadHistoryBtn" class="btn">Load History</button>
+          <div id="history" class="history"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
