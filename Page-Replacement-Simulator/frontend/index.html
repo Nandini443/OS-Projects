@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Page Replacement Simulator</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Background blobs -->
+  <div class="bg">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+    <span class="blob b4"></span>
+  </div>
+
+  <div class="page">
+    <!-- Header -->
+    <header class="top">
+      <div class="top__left">
+        <h1>Page Replacement Simulator</h1>
+        <p>FIFO • LRU • Optimal — Memory Management Simulation</p>
+      </div>
+
+      <a class="pill" href="#" onclick="return false;">OS Projects</a>
+    </header>
+
+    <!-- Control Card -->
+    <section class="card glass">
+      <div class="controls">
+        <div class="field">
+          <label>Algorithm:</label>
+          <select id="algo">
+            <option value="FIFO">FIFO</option>
+            <option value="LRU">LRU</option>
+            <option value="OPT">Optimal</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Frames:</label>
+          <input id="frames" type="number" min="1" max="20" value="3" />
+        </div>
+
+        <div class="field wide">
+          <label>Page Reference String:</label>
+          <input id="pages" placeholder="E.g., 7, 0, 1, 2, 0, 3, 0, 4" />
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button id="runBtn" class="btn grad-green">Run Simulation!</button>
+        <button id="compareBtn" class="btn grad-blue">Compare All</button>
+        <button id="demoBtn" class="btn grad-purple">Demo Input</button>
+        <button id="clearBtn" class="btn grad-red">Clear</button>
+      </div>
+
+      <!-- Stats strip (app.js will fill #stats) -->
+      <div id="stats" class="stats-strip"></div>
+    </section>
+
+    <!-- Output -->
+    <section class="card glass">
+      <div class="split">
+        <!-- Table -->
+        <div class="panel">
+          <div class="panel__title">Step-by-Step Table</div>
+          <div class="tableWrap">
+            <table id="stepsTable">
+              <thead id="thead"></thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Chart -->
+        <div class="panel">
+          <div class="panel__title">Comparison Chart</div>
+          <div class="chartBox">
+            <canvas id="chart"></canvas>
+          </div>
+          <div class="tip">Tip: Increase frames and see the faults reduce 📉</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Made with ❤️ for OS Projects • FastAPI + JS + Chart.js 🚀
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+<!--cd frontend
+python -m http.server 5500  
+Open in browser:
+http://127.0.0.1:5500-->
